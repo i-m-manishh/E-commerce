@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NEXGEN</title>
+    <meta name="description" content="NEXGEN - Your ultimate destination for premium gaming peripherals. Shop the latest consoles, accessories, and more.">
+    <meta name="keywords" content="gaming, consoles, accessories, NEXGEN, PlayStation, Xbox, Nintendo">
+    <meta name="author" content="NEXGEN">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family: 'Lato', sans-serif;
+        }
+        body {
+            background-color: black;
+            color: white;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.light-mode {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+
+        #navitems {
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 1000;
+    padding: 0 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease-in-out;
+}
+
+body.light-mode #navitems {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #f39c12;
+    font-weight: bold;
+}
+
+#navbar {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+#navbar a {
+    color: white;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: color 0.3s;
+}
+
+
+body.light-mode #navbar a {
+    color: #333;
+}
+
+#navbar a:hover {
+    color: #f39c12;
+    transform: translateY(-2px);
+}
+
+body.light-mode #navbar a:hover {
+    color: #f39c12;
+    transform: translateY(-2px);
+}
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1; 
+    justify-content: flex-end;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-bar input {
+    padding: 8px;
+    border: 1px solid #f39c12;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: white;
+    width: 200px; 
+}
+
+.search-bar button {
+    background-color: #f39c12;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: #e67e22;
+}
+body.light-mode .search-bar input{
+    background-color: whitesmoke;
+}
+.login {
+    border: 1px solid white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+body.light-mode .login {
+    border: 1px solid #333;
+}
+
+.login a {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+body.light-mode .login a {
+    color: #333;
+}
+.login:hover {
+    background: #f39c12;
+    border-color: #f39c12;
+}
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: white;
+    transition: color 0.3s;
+}
+
+body.light-mode #theme-toggle {
+    color: #333;
+}
+#theme-toggle:hover {
+    color: #f39c12;
+    transform: scale(1.1);
+}
+
+.bgimage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+        .bgimage-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+            z-index: 1;
+        }
+
+        body.light-mode .bgimage-overlay {
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7));
+            color: #333;
+        }
+
+        .bgimage-inner { 
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bgimage-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .bgimage-item.active {
+            opacity: 1;
+        }
+
+        .login:hover {
+            background: #f39c12;
+            border-color: #f39c12;
+        }
+
+        .login-container {
+    position: relative; 
+    z-index: 2; 
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px; 
+    border-radius: 15px; 
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); 
+    width: 380px; 
+    text-align: center;
+    backdrop-filter: blur(8px); 
+    transition: all 0.3s ease;
+    margin: 20px; 
+}
+
+        body.light-mode .login-container {
+            backdrop-filter: blur(5px);
+            background: rgb(235, 235, 235);
+            border-color: rgba(0, 0, 0, 0.2);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        body.light-mode h2 {
+            color: #333;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: none;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.light-mode .input-group input {
+            background: rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.light-mode .input-group input::placeholder {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid #f39c12;
+        }
+
+        .forgot-register {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: white;
+        }
+
+        body.light-mode .forgot-register {
+            color: #333;
+        }
+
+        .forgot-register a {
+            color: #f39c12;
+            text-decoration: none;
+        }
+
+        .forgot-register a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            margin-top: 20px; 
+        }
+
+        .submit-btn button {
+            width: 100%;
+            background-color: #f39c12;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn button:hover {
+            background-color: #e67e22;
+        }
+
+        #theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+            margin-left: 20px;
+        }
+
+        body.light-mode #theme-toggle {
+            color: #333;
+        }
+
+         @media (max-width: 768px) {
+            #navitems {
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            #navbar {
+                gap: 10px;
+            }
+
+            #navbar a {
+                font-size: 0.9rem;
+            }
+
+            .search-bar input {
+                width: 120px;
+            }
+
+            .login {
+                padding: 6px 12px;
+            }
+
+            .login a {
+                font-size: 0.9rem;
+            }
+
+            .login-container {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .input-group input {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .submit-btn button {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #navitems {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+            }
+
+            #navbar {
+                flex-direction: column;
+                gap: 5px;
+                margin-top: 10px;
+            }
+
+            .nav-right {
+                flex-direction: column;
+                gap: 5px;
+                margin-top: 10px;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .search-bar input {
+                width: 100%;
+            }
+
+            .login-container {
+                width: 100%;
+                padding: 10px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .input-group input {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .submit-btn button {
+                padding: 8px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="navitems">
+        <div class="logo">NEXGEN</div>
+        <div id="navbar">
+            <a href="Nexgen.html">Home</a>
+            <a href="Shop.html">Shop</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="support.html">Support</a>
+            <a href="Delivery.html">Delivery</a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="login">
+            <a href="login.html">Login</a>
+        </div>
+        <button id="theme-toggle" class="btn">🌙</button>
+    </div>
+
+
+    <div class="bgimage" id="bgimage">
+        <div class="bgimage-overlay"></div>
+        <div class="bgimage-inner">
+            <div class="bgimage-item active" style="background-image: url('bg1.jpg');"></div>
+            <div class="bgimage-item" style="background-image: url('bg2.jpg');"></div>
+        </div>
+        <div class="login-container">
+            <h2>Login</h2>
+            <form action="#" method="post">
+                <div class="input-group">
+                    <input type="text" id="username" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="forgot-register">
+                    <label><input type="checkbox"> Remember Me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <div class="submit-btn">
+                    <button type="submit">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            themeToggle.textContent = theme === 'light' ? '🌞' : '🌙';
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.textContent = '🌞';
+        }
+
+        
+        const bgItems = document.querySelectorAll('.bgimage-item');
+        let currentIndex = 0;
+
+        function changeBackgroundImage() {
+            bgItems[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % bgItems.length;
+            bgItems[currentIndex].classList.add('active');
+        }
+        const imageSwapInterval = setInterval(changeBackgroundImage, 3500);
+
+
+    </script>
+</body>
+</html>
